@@ -3,23 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>About Me</title>
 </head>
 <body>
-  <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  
-</body>
-</html>
 
 <header class="header">
-  <h1>ABOUT US</h1>
+  <h1>{{ title }}</h1>
   <nav class="nav-links">
     <a href="#">Home</a>
     <a href="#">Portfolio</a>
@@ -27,22 +16,52 @@
   </nav>
 </header>
 
-
 <main class="main-content">
-  
   <div class="info-card">
     <h2>Serikbayeva Aruzhan</h2>
     <p><strong>Student ID:</strong> 22B030440</p>
     <p><strong>University:</strong> KBTU</p>
     <p><strong>Year:</strong> 4th year</p>
+    <p>{{ mission }}</p>
   </div>
 
-  
   <div class="contact-card">
-    <p> +7 747 563 7615</p>
-    <p> serikbayeva_05@internet.ru</p>
+    <p>+7 747 563 7615</p>
+    <p>serikbayeva_05@internet.ru</p>
   </div>
 
+  <div class="actions">
+    <!-- Like и Toggle -->
+    <div class="action-buttons">
+      <button class="like-btn" (click)="like()">
+         Like ({{ likes }})
+      </button>
+      <button class="toggle-btn" (click)="toggleMessage()">
+         Show Appreciation Message
+      </button>
+    </div>
+    <p *ngIf="showMessage" class="thank-msg"> Thank you for visiting my About Me page!</p>
+
+    <!-- Имя -->
+    <div class="input-section">
+      <input type="text" placeholder="Enter your name" [(ngModel)]="visitorName" />
+      <p *ngIf="visitorName">Hello, {{ visitorName }}!</p>
+    </div>
+
+    <!-- Подписка -->
+    <div class="input-section">
+      <input type="email" placeholder="Leave your email" [(ngModel)]="email" />
+      <button class="subscribe-btn" (click)="subscribe()" [disabled]="!email">
+         Subscribe
+      </button>
+      <p *ngIf="subscribed" class="success-msg"> Thanks, {{ email }}! We’ll be in touch.</p>
+    </div>
+
+    <!-- CV -->
+    <a [href]="cvUrl" download class="cv-btn"> Download My CV</a>
+  </div>
+
+  <!-- Социальные ромбики -->
   <div class="social_wrapper">
     <div class="social_icons">
       <div class="square">
@@ -73,6 +92,5 @@
   <p>&copy; 2024 Serikbayeva Aruzhan. All rights reserved.</p>
 </footer>
 
-  
 </body>
 </html>
